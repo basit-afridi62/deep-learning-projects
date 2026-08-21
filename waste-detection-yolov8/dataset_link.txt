@@ -1,0 +1,9 @@
+https://www.kaggle.com/datasets/jatayu000/better-garbage-data/data
+
+2nd dataset: merged later
+https://www.kaggle.com/datasets/kaustubh2402/ewaste-dataset
+
+clone yolov12 model from here:https://github.com/sunsmarterjie/yolov12
+
+this is my combined dataset from 1 & 2
+https://www.kaggle.com/datasets/engrbasit62/garbage-dataset-plusyaml
