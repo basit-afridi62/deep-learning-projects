@@ -1,0 +1,61 @@
+https://www.kaggle.com/datasets/roscoekerby/firesmoke-detection-yolo-v9
+
+--------------------------------------------
+some info
+
+Ah — now I understand exactly where the confusion comes from.
+
+Here’s the key point:
+
+1️ ImageDataGenerator does NOT modify labels
+
+The code you shared:
+
+train_generator = train_datagen.flow_from_directory(
+    Train_Path,
+    target_size=Image_Size,  # resizing images to 640x640
+    ...
+)
+
+
+only resizes the images themselves. It does not touch your YOLO .txt label files.
+
+This means that if your images were 320×320 and your labels are normalized for 320×320, the normalized coordinates will still work after resizing the image to 640×640.
+
+Why? Because YOLO normalized coordinates are relative (0–1), so multiplying by the new image size in pixels works correctly:
+
+x_center *= w  # w = 640 now
+y_center *= h
+bbox_width *= w
+bbox_height *= h
+
+
+No manual rescaling of labels is needed.
+
+2️ When would you need to rescale labels?
+
+If your labels were absolute pixel coordinates (e.g., x_center=160, y_center=160 for a 320×320 image), then yes — you must rescale the labels when resizing images.
+
+But if your labels were already normalized 0–1, resizing the images is automatically handled during plotting/training.
+
+3️Why your plotting worked before
+
+Your labels were already normalized (0–1).
+
+When you multiplied them by the new width/height in plot_image_with_bboxes, the boxes appeared correctly.
+
+Adding the rescale_yolo_labels step unnecessarily altered normalized labels, breaking the plotting.
+
+✅ Conclusion
+
+Do not run rescale_yolo_labels if your labels are already normalized.
+
+Your current workflow:
+
+x_center *= w
+y_center *= h
+bbox_width *= w
+bbox_height *= h
+
+
+is correct for normalized labels, and ImageDataGenerator resizing is fine — it will not misalign the boxes.
