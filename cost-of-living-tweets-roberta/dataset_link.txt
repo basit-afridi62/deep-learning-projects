@@ -1,0 +1,3 @@
+https://www.kaggle.com/datasets/tleonel/cost-of-living
+
+https://www.kaggle.com/code/tleonel/cost-of-living-initial-eda
